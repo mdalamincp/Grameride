@@ -1,0 +1,184 @@
+{
+  "entities": {
+    "DriverListing": {
+      "title": "DriverListing",
+      "description": "A local village transport driver listing for Rickshaw, CNG, or Private Car.",
+      "type": "object",
+      "properties": {
+        "ownerUid": {
+          "type": "string",
+          "description": "UID of the signed-in user who registered this driver profile."
+        },
+        "driverName": {
+          "type": "string",
+          "description": "Display name of the driver."
+        },
+        "standPhone": {
+          "type": "string",
+          "description": "Service phone number passengers dial to book a ride."
+        },
+        "vehicleType": {
+          "type": "string",
+          "enum": ["RICKSHAW", "CNG", "PRIVATE_CAR"],
+          "description": "Category of vehicle offered."
+        },
+        "standName": {
+          "type": "string",
+          "description": "Village, bazar, or stand location where the driver operates."
+        },
+        "vehicleLabel": {
+          "type": "string",
+          "description": "Optional vehicle plate number or local stand badge."
+        },
+        "seatCount": {
+          "type": "integer",
+          "description": "Number of available passenger seats."
+        },
+        "fareNote": {
+          "type": "string",
+          "description": "Optional starting fare or rate guidance."
+        },
+        "routeNote": {
+          "type": "string",
+          "description": "Optional common village routes or operating hours."
+        },
+        "availability": {
+          "type": "string",
+          "enum": ["AVAILABLE", "ON_TRIP", "OFFLINE"],
+          "description": "Live availability status of the driver."
+        },
+        "published": {
+          "type": "boolean",
+          "description": "Whether the driver listing is visible in the village directory."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when created (FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when last updated (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": [
+        "ownerUid",
+        "driverName",
+        "standPhone",
+        "vehicleType",
+        "standName",
+        "seatCount",
+        "availability",
+        "published",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "CallLogEntry": {
+      "title": "CallLogEntry",
+      "description": "A record of a call placed by a passenger to a village driver.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "UID of the passenger who initiated the call."
+        },
+        "driverId": {
+          "type": "string",
+          "description": "Document ID of the driver listing."
+        },
+        "driverName": {
+          "type": "string",
+          "description": "Driver name snapshot at time of call."
+        },
+        "standPhone": {
+          "type": "string",
+          "description": "Phone number dialed."
+        },
+        "vehicleType": {
+          "type": "string",
+          "enum": ["RICKSHAW", "CNG", "PRIVATE_CAR"],
+          "description": "Vehicle category."
+        },
+        "standName": {
+          "type": "string",
+          "description": "Village or stand name."
+        },
+        "pickupNote": {
+          "type": "string",
+          "description": "Optional pickup note."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when called (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": [
+        "userId",
+        "driverId",
+        "driverName",
+        "standPhone",
+        "vehicleType",
+        "standName",
+        "createdAt"
+      ]
+    },
+    "FavoriteDriver": {
+      "title": "FavoriteDriver",
+      "description": "A bookmarked driver saved by a passenger for fast calling.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "UID of the passenger."
+        },
+        "driverName": {
+          "type": "string",
+          "description": "Driver display name."
+        },
+        "standPhone": {
+          "type": "string",
+          "description": "Driver phone number."
+        },
+        "vehicleType": {
+          "type": "string",
+          "enum": ["RICKSHAW", "CNG", "PRIVATE_CAR"],
+          "description": "Vehicle category."
+        },
+        "standName": {
+          "type": "string",
+          "description": "Village or stand name."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when bookmarked (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": [
+        "userId",
+        "driverName",
+        "standPhone",
+        "vehicleType",
+        "standName",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/drivers/{driverId}": {
+      "schema": { "$ref": "#/entities/DriverListing" },
+      "description": "Shared village transport driver directory where drivers publish availability and passengers browse and call."
+    },
+    "/users/{userId}/callLogs/{callId}": {
+      "schema": { "$ref": "#/entities/CallLogEntry" },
+      "description": "Private passenger call history log scoped to each user."
+    },
+    "/users/{userId}/favorites/{driverId}": {
+      "schema": { "$ref": "#/entities/FavoriteDriver" },
+      "description": "Private saved favorite drivers scoped to each user."
+    }
+  }
+}

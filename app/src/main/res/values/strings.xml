@@ -1,0 +1,114 @@
+<resources>
+    <string name="app_name">GramRide</string>
+
+    <!-- Auth & Account -->
+    <string name="auth_headline">Village Rides, One Call Away</string>
+    <string name="auth_subtitle">Connect with local Rickshaw, CNG, and Private Car drivers in your village or bazar stand—call directly anytime.</string>
+    <string name="auth_feature_drivers">Drivers list their stand &amp; live availability</string>
+    <string name="auth_feature_passengers">Passengers filter by vehicle and call directly</string>
+    <string name="sign_in_with_google">Sign in with Google</string>
+    <string name="sign_out">Sign out</string>
+    <string name="account_signed_in_as">Signed in as %1$s</string>
+
+    <!-- Navigation -->
+    <string name="nav_find_ride">Find Ride</string>
+    <string name="nav_driver_hub">Driver Hub</string>
+    <string name="nav_calls_saved">Calls &amp; Saved</string>
+
+    <!-- Vehicle Types -->
+    <string name="vehicle_all">All Rides</string>
+    <string name="vehicle_rickshaw">Rickshaw</string>
+    <string name="vehicle_cng">CNG</string>
+    <string name="vehicle_private_car">Private Car</string>
+
+    <!-- Availability -->
+    <string name="status_available">Available</string>
+    <string name="status_on_trip">On Trip</string>
+    <string name="status_offline">Offline</string>
+    <string name="filter_available_only">Available now</string>
+    <string name="stand_all">All Stands</string>
+
+    <!-- Find Ride Screen -->
+    <string name="hero_title">Village Stand Live</string>
+    <string name="hero_available_count">%1$d drivers ready now</string>
+    <string name="search_drivers_hint">Search driver, village, or stand…</string>
+    <string name="empty_rides_title">No drivers listed yet</string>
+    <string name="empty_rides_subtitle">Village Rickshaw, CNG, and Private Car drivers can register their stand and phone number in Driver Hub so passengers can call anytime.</string>
+    <string name="empty_filter_title">No matching rides found</string>
+    <string name="empty_filter_subtitle">Try switching vehicle type or clearing your stand filter.</string>
+    <string name="register_first_driver">Register a Driver</string>
+    <string name="clear_filters">Reset Filters</string>
+
+    <!-- Driver Card & Details -->
+    <string name="call_driver">Call</string>
+    <string name="call_now">Call Driver Now</string>
+    <string name="call_again">Call Again</string>
+    <string name="seats_label">%1$d seats</string>
+    <string name="fare_negotiable">Fare negotiable</string>
+    <string name="copy_phone">Copy Number</string>
+    <string name="share_contact">Share</string>
+    <string name="phone_copied">Phone number copied</string>
+    <string name="dialer_unavailable">No phone dialer app found on this device</string>
+    <string name="pickup_note_label">Optional pickup note (saved in your call log)</string>
+    <string name="pickup_note_hint">e.g. Waiting near High School Gate</string>
+    <string name="cd_favorite_toggle">Toggle favorite driver</string>
+    <string name="cd_hero_banner">Illustration of rural village rickshaw, CNG, and private car stand</string>
+    <string name="cd_empty_stand">Illustration of quiet rural village transport stand</string>
+
+    <!-- Driver Hub -->
+    <string name="driver_hub_title">Driver Hub</string>
+    <string name="driver_hub_subtitle">Manage your Rickshaw, CNG, or Private Car stand listing and live status.</string>
+    <string name="add_vehicle_cta">Add Driver / Vehicle</string>
+    <string name="edit_vehicle_title">Edit Driver Listing</string>
+    <string name="new_vehicle_title">Register Driver Listing</string>
+    <string name="empty_my_vehicles_title">You have not added a vehicle yet</string>
+    <string name="empty_my_vehicles_subtitle">Register your Rickshaw, CNG, or Private Car with your village stand and phone number so local passengers can call you.</string>
+    <string name="listed_in_directory">Visible in Village Directory</string>
+    <string name="hidden_from_directory">Hidden from Directory</string>
+    <string name="edit">Edit</string>
+    <string name="delete">Delete</string>
+    <string name="save_listing">Save Listing</string>
+    <string name="cancel">Cancel</string>
+    <string name="confirm_delete_title">Remove driver listing?</string>
+    <string name="confirm_delete_body">Passengers will no longer see %1$s in the village directory.</string>
+
+    <!-- Form Fields & Validation -->
+    <string name="field_driver_name">Driver Name *</string>
+    <string name="field_driver_name_hint">e.g. Abdul Karim</string>
+    <string name="field_phone">Mobile Number *</string>
+    <string name="field_phone_hint">e.g. 01712345678</string>
+    <string name="field_stand_name">Village / Bazar Stand *</string>
+    <string name="field_stand_name_hint">e.g. Station Bazar Stand</string>
+    <string name="field_vehicle_type">Vehicle Type *</string>
+    <string name="field_seats">Passenger Seats</string>
+    <string name="field_vehicle_label">Vehicle Number / Badge (Optional)</string>
+    <string name="field_vehicle_label_hint">e.g. CNG-14 or Dhaka Metro-Gha</string>
+    <string name="field_fare_note">Starting Fare Note (Optional)</string>
+    <string name="field_fare_note_hint">e.g. From ৳30 or ৳20/km</string>
+    <string name="field_route_note">Usual Routes / Hours (Optional)</string>
+    <string name="field_route_note_hint">e.g. Bazar to Highway, 6 AM – 10 PM</string>
+    <string name="validation_name">Enter driver name (2–60 characters)</string>
+    <string name="validation_phone">Enter a valid phone number (6–20 digits)</string>
+    <string name="validation_stand">Enter village or stand name (2–80 characters)</string>
+
+    <!-- Calls & Saved -->
+    <string name="tab_call_history">Call History</string>
+    <string name="tab_saved_drivers">Saved Drivers</string>
+    <string name="empty_calls_title">No calls placed yet</string>
+    <string name="empty_calls_subtitle">When you tap Call on any Rickshaw, CNG, or Private Car driver, your call log appears here for quick redial.</string>
+    <string name="empty_saved_title">No saved drivers yet</string>
+    <string name="empty_saved_subtitle">Tap the heart icon on trusted local drivers to save them for quick calling.</string>
+
+    <!-- Fare Guide -->
+    <string name="fare_guide_button">Fare Guide</string>
+    <string name="fare_guide_title">Estimated Village Fare Guide</string>
+    <string name="fare_guide_subtitle">Helpful reference before calling a driver (final fare agreed directly by phone).</string>
+    <string name="fare_distance_label">Estimated trip distance: %1$d km</string>
+    <string name="fare_estimate_range">Suggested fare: ৳%1$d – ৳%2$d</string>
+    <string name="close">Close</string>
+
+    <!-- Status & Errors -->
+    <string name="retry">Retry</string>
+    <string name="loading_directory">Loading village drivers…</string>
+    <string name="error_generic">Something went wrong. Please try again.</string>
+</resources>

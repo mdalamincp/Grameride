@@ -1,0 +1,192 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidVehicleType(val) {
+      return val is string && val in ['RICKSHAW', 'CNG', 'PRIVATE_CAR'];
+    }
+
+    function isValidAvailability(val) {
+      return val is string && val in ['AVAILABLE', 'ON_TRIP', 'OFFLINE'];
+    }
+
+    function isValidDriverListing(data) {
+      return data.ownerUid is string &&
+             data.ownerUid.size() >= 1 &&
+             data.ownerUid.size() <= 128 &&
+             data.driverName is string &&
+             data.driverName.size() >= 2 &&
+             data.driverName.size() <= 60 &&
+             data.standPhone is string &&
+             data.standPhone.size() >= 6 &&
+             data.standPhone.size() <= 20 &&
+             data.standPhone.matches('^[0-9+\\-\\s]+$') &&
+             isValidVehicleType(data.vehicleType) &&
+             data.standName is string &&
+             data.standName.size() >= 2 &&
+             data.standName.size() <= 80 &&
+             (!('vehicleLabel' in data) || (data.vehicleLabel is string && data.vehicleLabel.size() <= 40)) &&
+             data.seatCount is int &&
+             data.seatCount >= 1 &&
+             data.seatCount <= 12 &&
+             (!('fareNote' in data) || (data.fareNote is string && data.fareNote.size() <= 60)) &&
+             (!('routeNote' in data) || (data.routeNote is string && data.routeNote.size() <= 120)) &&
+             isValidAvailability(data.availability) &&
+             data.published is bool;
+    }
+
+    function isValidCallLogEntry(data, userId) {
+      return data.userId is string &&
+             data.userId == userId &&
+             data.driverId is string &&
+             isValidId(data.driverId) &&
+             data.driverName is string &&
+             data.driverName.size() >= 1 &&
+             data.driverName.size() <= 60 &&
+             data.standPhone is string &&
+             data.standPhone.size() >= 6 &&
+             data.standPhone.size() <= 20 &&
+             isValidVehicleType(data.vehicleType) &&
+             data.standName is string &&
+             data.standName.size() >= 1 &&
+             data.standName.size() <= 80 &&
+             (!('pickupNote' in data) || (data.pickupNote is string && data.pickupNote.size() <= 120));
+    }
+
+    function isValidFavoriteDriver(data, userId) {
+      return data.userId is string &&
+             data.userId == userId &&
+             data.driverName is string &&
+             data.driverName.size() >= 1 &&
+             data.driverName.size() <= 60 &&
+             data.standPhone is string &&
+             data.standPhone.size() >= 6 &&
+             data.standPhone.size() <= 20 &&
+             isValidVehicleType(data.vehicleType) &&
+             data.standName is string &&
+             data.standName.size() >= 1 &&
+             data.standName.size() <= 80;
+    }
+
+    // Shared village transport driver directory
+    match /drivers/{driverId} {
+      allow get: if isSignedIn() && isValidId(driverId) && (existing().published == true || existing().ownerUid == request.auth.uid);
+      allow list: if isSignedIn() && (existing().published == true || existing().ownerUid == request.auth.uid);
+
+      allow create: if isSignedIn() &&
+                       isValidId(driverId) &&
+                       incoming().ownerUid == request.auth.uid &&
+                       incoming().keys().hasAll([
+                         'ownerUid', 'driverName', 'standPhone', 'vehicleType',
+                         'standName', 'seatCount', 'availability', 'published',
+                         'createdAt', 'updatedAt'
+                       ]) &&
+                       incoming().keys().hasOnly([
+                         'ownerUid', 'driverName', 'standPhone', 'vehicleType',
+                         'standName', 'vehicleLabel', 'seatCount', 'fareNote',
+                         'routeNote', 'availability', 'published', 'createdAt', 'updatedAt'
+                       ]) &&
+                       incoming().createdAt is timestamp &&
+                       incoming().createdAt <= request.time &&
+                       incoming().updatedAt is timestamp &&
+                       incoming().updatedAt <= request.time &&
+                       isValidDriverListing(incoming());
+
+      allow update: if isSignedIn() &&
+                       isValidId(driverId) &&
+                       isValidDriverListing(incoming()) &&
+                       existing().ownerUid == request.auth.uid &&
+                       incoming().ownerUid == existing().ownerUid &&
+                       incoming().createdAt == existing().createdAt &&
+                       incoming().updatedAt is timestamp &&
+                       incoming().updatedAt <= request.time &&
+                       (
+                         incoming().diff(existing()).affectedKeys().hasOnly(['availability', 'published', 'updatedAt']) ||
+                         incoming().diff(existing()).affectedKeys().hasOnly([
+                           'driverName', 'standPhone', 'vehicleType', 'standName',
+                           'vehicleLabel', 'seatCount', 'fareNote', 'routeNote',
+                           'availability', 'published', 'updatedAt'
+                         ])
+                       );
+
+      allow delete: if isSignedIn() && isValidId(driverId) && existing().ownerUid == request.auth.uid;
+    }
+
+    // User-scoped passenger call logs
+    match /users/{userId}/callLogs/{callId} {
+      allow get, list: if isOwner(userId);
+
+      allow create: if isOwner(userId) &&
+                       isValidId(callId) &&
+                       incoming().keys().hasAll([
+                         'userId', 'driverId', 'driverName', 'standPhone',
+                         'vehicleType', 'standName', 'createdAt'
+                       ]) &&
+                       incoming().keys().hasOnly([
+                         'userId', 'driverId', 'driverName', 'standPhone',
+                         'vehicleType', 'standName', 'pickupNote', 'createdAt'
+                       ]) &&
+                       incoming().createdAt is timestamp &&
+                       incoming().createdAt <= request.time &&
+                       isValidCallLogEntry(incoming(), userId);
+
+      allow delete: if isOwner(userId) && isValidId(callId);
+    }
+
+    // User-scoped favorite drivers
+    match /users/{userId}/favorites/{driverId} {
+      allow get, list: if isOwner(userId);
+
+      allow create: if isOwner(userId) &&
+                       isValidId(driverId) &&
+                       incoming().keys().hasAll([
+                         'userId', 'driverName', 'standPhone',
+                         'vehicleType', 'standName', 'createdAt'
+                       ]) &&
+                       incoming().keys().hasOnly([
+                         'userId', 'driverName', 'standPhone',
+                         'vehicleType', 'standName', 'createdAt'
+                       ]) &&
+                       incoming().createdAt is timestamp &&
+                       incoming().createdAt <= request.time &&
+                       isValidFavoriteDriver(incoming(), userId);
+
+      allow update: if isOwner(userId) &&
+                       isValidId(driverId) &&
+                       isValidFavoriteDriver(incoming(), userId) &&
+                       incoming().userId == existing().userId &&
+                       incoming().createdAt == existing().createdAt &&
+                       incoming().diff(existing()).affectedKeys().hasOnly([
+                         'driverName', 'standPhone', 'vehicleType', 'standName'
+                       ]);
+
+      allow delete: if isOwner(userId) && isValidId(driverId);
+    }
+  }
+}

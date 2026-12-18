@@ -1,0 +1,6 @@
+{
+  "name": "GramRide",
+  "description": "Village transport directory and driver hub where local rickshaw, CNG, and private car drivers list their availability and passengers can call them directly to book a ride.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
